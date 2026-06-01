@@ -1,0 +1,889 @@
+/* 
+   ========================================================================
+   STYLE SHEET CHUNG CHO TOÀN HỆ THỐNG QUẢN LÝ PHÒNG HỌC (QLPH)
+   Thiết kế theo xu hướng Web hiện đại: Phẳng, Tương phản cao, Light Mode.
+   Tông màu chủ đạo: Electric Indigo (#4F46E5), Vivid Cyan (#06B6D4).
+   ========================================================================
+*/
+
+/* Thiết lập nền chung cho toàn bộ cửa sổ chính */
+QMainWindow {
+    background-color: #F8FAFC; /* Slate tint cực kỳ sáng sủa */
+}
+
+/* Định dạng cho các khung Card chứa nội dung */
+QFrame#cardContainer, QFrame#sidebarContainer {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* Sidebar trang trí đặc biệt */
+QFrame#sidebarContainer {
+    background-color: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
+    border-radius: 0px;
+}
+
+/* Các nhãn tiêu đề lớn */
+QLabel#lblHeaderTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0F172A; /* Slate 900 tương phản tuyệt đối */
+}
+
+QLabel#lblSubTitle {
+    font-size: 13px;
+    color: #64748B; /* Slate 500 */
+}
+
+/* Thẻ thống kê (Dashboard Stats Cards) */
+QFrame#statCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+QLabel#statTitle {
+    font-size: 13px;
+    color: #64748B;
+    font-weight: bold;
+}
+
+QLabel#statValue {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+/* Các trường nhập liệu giống hệt Web Form */
+QLineEdit, QComboBox, QDateEdit, QTimeEdit, QTextEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QComboBox, QDateEdit {
+    padding-right: 34px;
+}
+
+QLineEdit:focus, QComboBox:focus, QComboBox:on, QDateEdit:focus, QTimeEdit:focus, QTextEdit:focus {
+    border: 2px solid #2563EB;
+    background-color: #F8FBFF;
+}
+
+QComboBox::drop-down, QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 34px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox::down-arrow, QDateEdit::down-arrow {
+    image: url(app/resources/icons/chevron-down.svg);
+    width: 14px;
+    height: 14px;
+    margin-right: 12px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 8px;
+    color: #1E293B;
+    padding: 6px;
+    outline: none;
+    selection-background-color: #EFF6FF;
+    selection-color: #1E293B;
+}
+
+QComboBox QAbstractItemView::item {
+    min-height: 36px;
+    padding: 6px 10px;
+}
+
+QLineEdit:disabled, QComboBox:disabled {
+    background-color: #F1F5F9;
+    color: #94A3B8;
+    border: 1px solid #E2E8F0;
+}
+
+/* Định dạng nhãn trường nhập liệu */
+QLabel#lblFieldLabel {
+    font-size: 12px;
+    font-weight: bold;
+    color: #334155; /* Slate 700 */
+}
+
+/* Thiết kế Button Primary rực rỡ */
+QPushButton#btnPrimary {
+    background-color: #4F46E5;
+    color: #FFFFFF;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+QPushButton#btnPrimary:hover {
+    background-color: #4338CA;
+}
+
+QPushButton#btnPrimary:pressed {
+    background-color: #3730A3;
+}
+
+/* Button Secondary nhẹ nhàng hơn */
+QPushButton#btnSecondary {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-weight: bold;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+QPushButton#btnSecondary:hover {
+    background-color: #E2E8F0;
+}
+
+QPushButton#btnSecondary:pressed {
+    background-color: #CBD5E1;
+}
+
+/* Button Danger đỏ rực rỡ cảnh báo */
+QPushButton#btnDanger {
+    background-color: #EF4444;
+    color: #FFFFFF;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+QPushButton#btnDanger:hover {
+    background-color: #DC2626;
+}
+
+QPushButton#btnDanger:pressed {
+    background-color: #B91C1C;
+}
+
+/* Style cho các nút chọn ở Sidebar */
+QPushButton#btnMenu {
+    background-color: transparent;
+    color: #475569;
+    font-weight: bold;
+    text-align: left;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+QPushButton#btnMenu:hover {
+    background-color: #F1F5F9;
+    color: #0F172A;
+}
+
+QPushButton#btnMenu:checked, QPushButton#btnMenu#activeMenu {
+    background-color: #E0E7FF; /* Nền Indigo nhẹ cho nút đang chọn */
+    color: #4F46E5;            /* Màu chữ Indigo */
+}
+
+/* Làm đẹp bảng dữ liệu dạng lưới kiểu Web */
+QTableWidget {
+    background-color: #FFFFFF;
+    gridline-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+    outline: none;
+}
+
+QTableWidget::item {
+    padding: 12px;
+    border-bottom: 1px solid #F8FAFC;
+}
+
+QTableWidget::item:selected {
+    background-color: #EEF2F6;
+    color: #4F46E5;
+}
+
+/* Định dạng tiêu đề cột của bảng */
+QHeaderView::section {
+    background-color: #F8FAFC;
+    color: #475569;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+/* Định dạng Scrollbar mượt mà kiểu Web */
+QScrollBar:vertical {
+    border: none;
+    background: #F1F5F9;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #CBD5E1;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #94A3B8;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+}
+
+/*
+   ========================================================================
+   QUẢN LÝ PHÒNG HỌC - MODERN DASHBOARD VIEW
+   Scope theo objectName để không phá các màn hình khác.
+   ========================================================================
+*/
+
+/* 1. Main window */
+QStackedWidget#adminContentStack,
+QStackedWidget#userContentStack,
+QWidget#classroomsPage,
+QWidget#devicesPage,
+QWidget#bookingsPage,
+QWidget#maintenancePage,
+QWidget#usersPage {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    font-family: "Segoe UI", "Inter", "Arial";
+    font-size: 13px;
+}
+
+/* 2. Card/container */
+QFrame#filterCard,
+QFrame#tableCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 14px;
+}
+
+/* 3. Input/search */
+QLineEdit#searchInput {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: #1E293B;
+    font-size: 13px;
+    padding: 0 14px;
+    selection-background-color: #DBEAFE;
+    selection-color: #1E293B;
+}
+
+QLineEdit#searchInput:focus {
+    background-color: #F8FBFF;
+    border: 2px solid #2563EB;
+}
+
+QLineEdit#searchInput:disabled {
+    background-color: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+/* 4. ComboBox */
+QComboBox#filterCombo {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: #1E293B;
+    font-size: 13px;
+    padding: 0 34px 0 12px;
+}
+
+QComboBox#filterCombo:focus,
+QComboBox#filterCombo:on {
+    background-color: #F8FBFF;
+    border: 2px solid #2563EB;
+}
+
+QComboBox#filterCombo:disabled {
+    background-color: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+QComboBox#filterCombo::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 34px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox#filterCombo::down-arrow {
+    image: url(app/resources/icons/chevron-down.svg);
+    width: 14px;
+    height: 14px;
+    margin-right: 12px;
+}
+
+QComboBox#filterCombo QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 8px;
+    color: #1E293B;
+    padding: 6px;
+    outline: none;
+    selection-background-color: #EFF6FF;
+    selection-color: #1E293B;
+}
+
+/* 5. Table */
+QTableWidget#roomTable,
+QTableWidget#deviceTable,
+QTableWidget#bookingTable,
+QTableWidget#maintenanceTable,
+QTableWidget#userTable,
+QTableWidget#logTable {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: none;
+    color: #1E293B;
+    font-size: 13px;
+    gridline-color: transparent;
+    outline: none;
+    selection-background-color: #EFF6FF;
+    selection-color: #1E293B;
+}
+
+QTableWidget#roomTable::item,
+QTableWidget#deviceTable::item,
+QTableWidget#bookingTable::item,
+QTableWidget#maintenanceTable::item,
+QTableWidget#userTable::item,
+QTableWidget#logTable::item {
+    border-bottom: 1px solid #E2E8F0;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+QTableWidget#roomTable::item:hover,
+QTableWidget#deviceTable::item:hover,
+QTableWidget#bookingTable::item:hover,
+QTableWidget#maintenanceTable::item:hover,
+QTableWidget#userTable::item:hover,
+QTableWidget#logTable::item:hover {
+    background-color: #EEF6FF;
+    color: #1E293B;
+}
+
+QTableWidget#roomTable::item:selected,
+QTableWidget#deviceTable::item:selected,
+QTableWidget#bookingTable::item:selected,
+QTableWidget#maintenanceTable::item:selected,
+QTableWidget#userTable::item:selected,
+QTableWidget#logTable::item:selected {
+    background-color: #EFF6FF;
+    color: #1E293B;
+}
+
+QHeaderView#roomTableHeader,
+QHeaderView#deviceTableHeader,
+QHeaderView#bookingTableHeader,
+QHeaderView#maintenanceTableHeader,
+QHeaderView#userTableHeader,
+QHeaderView#logTableHeader {
+    background-color: #F1F5F9;
+    border: none;
+}
+
+QHeaderView#roomTableHeader::section,
+QHeaderView#deviceTableHeader::section,
+QHeaderView#bookingTableHeader::section,
+QHeaderView#maintenanceTableHeader::section,
+QHeaderView#userTableHeader::section,
+QHeaderView#logTableHeader::section {
+    background-color: #F1F5F9;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 12px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+QTableCornerButton::section {
+    background-color: #F1F5F9;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+QWidget#tableActionWidget {
+    background-color: transparent;
+    border: none;
+}
+
+/* 6. Badge/status */
+QLabel#roomStatusBadge {
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+QLabel#deviceConditionBadge {
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+QLabel#bookingStatusBadge {
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+QLabel#maintenanceStatusBadge,
+QLabel#maintenancePriorityBadge {
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+QLabel#userStatusBadge,
+QLabel#userRoleBadge {
+    border: none;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+/* 7. Buttons */
+QPushButton#primaryButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 42px;
+    padding: 0 18px;
+}
+
+QPushButton#primaryButton:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+QPushButton#primaryButton:pressed {
+    background-color: #1E40AF;
+    border-color: #1E40AF;
+}
+
+QPushButton#primaryButton:disabled {
+    background-color: #BFDBFE;
+    border-color: #BFDBFE;
+    color: #F8FAFC;
+}
+
+QPushButton#btnSecondary {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 16px;
+}
+
+QPushButton#btnSecondary:hover {
+    background-color: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+QPushButton#btnSecondary:pressed {
+    background-color: #E2E8F0;
+    border-color: #CBD5E1;
+}
+
+QPushButton#btnSecondary:disabled {
+    background-color: #F8FAFC;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+QPushButton#editButton,
+QPushButton#deleteButton,
+QPushButton#approveButton {
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 76px;
+    max-width: 76px;
+    min-height: 34px;
+    max-height: 34px;
+    padding: 0;
+}
+
+QPushButton#editButton {
+    background-color: #F59E0B;
+    border-color: #F59E0B;
+}
+
+QPushButton#editButton:hover {
+    background-color: #D97706;
+    border-color: #D97706;
+}
+
+QPushButton#editButton:pressed {
+    background-color: #B45309;
+    border-color: #B45309;
+}
+
+QPushButton#deleteButton {
+    background-color: #EF4444;
+    border-color: #EF4444;
+}
+
+QPushButton#deleteButton:hover {
+    background-color: #DC2626;
+    border-color: #DC2626;
+}
+
+QPushButton#deleteButton:pressed {
+    background-color: #B91C1C;
+    border-color: #B91C1C;
+}
+
+QPushButton#approveButton {
+    background-color: #10B981;
+    border-color: #10B981;
+}
+
+QPushButton#approveButton:hover {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+QPushButton#approveButton:pressed {
+    background-color: #047857;
+    border-color: #047857;
+}
+
+QPushButton#resetButton {
+    background-color: #6366F1;
+    border-color: #6366F1;
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 88px;
+    max-width: 88px;
+    min-height: 34px;
+    max-height: 34px;
+    padding: 0;
+}
+
+QPushButton#resetButton:hover {
+    background-color: #4F46E5;
+    border-color: #4F46E5;
+}
+
+QPushButton#resetButton:pressed {
+    background-color: #4338CA;
+    border-color: #4338CA;
+}
+
+QTabWidget#userTabs::pane {
+    border: none;
+    background-color: transparent;
+}
+
+QTabWidget#userTabs QTabBar::tab {
+    background-color: #FFFFFF;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    border-bottom: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 10px 18px;
+    margin-right: 6px;
+    font-weight: 700;
+}
+
+QTabWidget#userTabs QTabBar::tab:selected {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+}
+
+QTabWidget#userTabs QTabBar::tab:hover {
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+
+/*
+   ========================================================================
+   DIALOG DÙNG CHUNG - FORM / XÁC NHẬN
+   Ép nền sáng để không bị macOS dark theme làm form đen như ảnh chụp.
+   ========================================================================
+*/
+
+QDialog#classroomFormDialog,
+QDialog#deviceFormDialog,
+QDialog#textInputDialog,
+QDialog#confirmDialog {
+    background-color: #F8FAFC;
+    color: #1E293B;
+    font-family: "Segoe UI", "Inter", "Arial";
+    font-size: 13px;
+}
+
+QFrame#dialogCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 14px;
+}
+
+QLabel#dialogTitle {
+    background-color: transparent;
+    color: #0F172A;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+QLabel#dialogMessage {
+    background-color: transparent;
+    color: #475569;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+QLabel#dialogFieldLabel {
+    background-color: transparent;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    padding-right: 4px;
+}
+
+QLineEdit#dialogInput,
+QComboBox#dialogCombo {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: #1E293B;
+    font-size: 14px;
+    padding: 0 13px;
+    selection-background-color: #DBEAFE;
+    selection-color: #1E293B;
+}
+
+QLineEdit#dialogInput:focus,
+QComboBox#dialogCombo:focus,
+QComboBox#dialogCombo:on {
+    background-color: #F8FBFF;
+    border: 2px solid #2563EB;
+}
+
+QLineEdit#dialogInput:disabled,
+QComboBox#dialogCombo:disabled {
+    background-color: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+QComboBox#dialogCombo {
+    padding-right: 34px;
+}
+
+QComboBox#dialogCombo::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 34px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox#dialogCombo::down-arrow {
+    image: url(app/resources/icons/chevron-down.svg);
+    width: 14px;
+    height: 14px;
+    margin-right: 12px;
+}
+
+QComboBox#dialogCombo QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF2;
+    border-radius: 8px;
+    color: #1E293B;
+    font-size: 14px;
+    padding: 6px;
+    outline: none;
+    selection-background-color: #EFF6FF;
+    selection-color: #1E293B;
+}
+
+QComboBox#dialogCombo QAbstractItemView::item {
+    min-height: 40px;
+    padding: 8px 12px;
+    color: #1E293B;
+}
+
+QComboBox#dialogCombo QAbstractItemView::item:hover,
+QComboBox#dialogCombo QAbstractItemView::item:selected {
+    background-color: #EFF6FF;
+    color: #1E293B;
+}
+
+QPushButton#dialogPrimaryButton,
+QPushButton#dialogSecondaryButton,
+QPushButton#dialogDangerButton {
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 18px;
+}
+
+QPushButton#dialogPrimaryButton {
+    background-color: #2563EB;
+    border: 1px solid #2563EB;
+    color: #FFFFFF;
+}
+
+QPushButton#dialogPrimaryButton:hover {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+QPushButton#dialogPrimaryButton:pressed {
+    background-color: #1E40AF;
+    border-color: #1E40AF;
+}
+
+QPushButton#dialogSecondaryButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+}
+
+QPushButton#dialogSecondaryButton:hover {
+    background-color: #F1F5F9;
+    border-color: #94A3B8;
+}
+
+QPushButton#dialogSecondaryButton:pressed {
+    background-color: #E2E8F0;
+}
+
+QPushButton#dialogDangerButton {
+    background-color: #EF4444;
+    border: 1px solid #EF4444;
+    color: #FFFFFF;
+}
+
+QPushButton#dialogDangerButton:hover {
+    background-color: #DC2626;
+    border-color: #DC2626;
+}
+
+QPushButton#dialogDangerButton:pressed {
+    background-color: #B91C1C;
+    border-color: #B91C1C;
+}
+
+/* Custom Calendar Styling */
+QCalendarWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+QCalendarWidget QToolButton {
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: bold;
+    icon-size: 16px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    margin: 4px;
+    padding: 4px 8px;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #E2E8F0;
+}
+
+/* Style month and year buttons to look like clean dropdowns with chevrons */
+QCalendarWidget QToolButton#qt_calendar_monthbutton,
+QCalendarWidget QToolButton#qt_calendar_yearbutton {
+    padding-right: 20px;
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+}
+
+QCalendarWidget QToolButton#qt_calendar_monthbutton::menu-indicator,
+QCalendarWidget QToolButton#qt_calendar_yearbutton::menu-indicator {
+    image: url(app/resources/icons/chevron-down.svg);
+    subcontrol-origin: padding;
+    subcontrol-position: right center;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
+
+QCalendarWidget QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    selection-background-color: #EFF6FF;
+    selection-color: #2563EB;
+    outline: none;
+    font-size: 13px;
+}
+
+QCalendarWidget QAbstractItemView::item:hover {
+    background-color: #F8FAFC;
+}
+
+QCalendarWidget QAbstractItemView::item:selected {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    font-weight: bold;
+    border-radius: 6px;
+}
